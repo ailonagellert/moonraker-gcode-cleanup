@@ -20,7 +20,7 @@ Usage:
   python3 cleanup.py --commit          # actually archive and delete
 
 Config (env vars or .env file):
-  MOONRAKER_URL     - http://your-printer-ip  (default: http://10.0.0.217)
+  MOONRAKER_URL     - http://your-printer-ip:7125  (default: http://your-printer-ip:7125)
   ARCHIVE_DIR       - where to save archived files (default: ./archive)
   STALE_DAYS        - days since last print to consider stale (default: 7)
   HISTORY_LIMIT     - max history jobs to fetch (default: 200)
@@ -40,7 +40,7 @@ from urllib.parse import quote
 
 # ── Configuration (env vars with defaults) ────────────────────
 
-MOONRAKER_URL = os.environ.get("MOONRAKER_URL", "http://10.0.0.217").rstrip("/")
+MOONRAKER_URL = os.environ.get("MOONRAKER_URL", "http://your-printer-ip:7125").rstrip("/")
 ARCHIVE_DIR = Path(os.environ.get("ARCHIVE_DIR", str(Path(__file__).parent / "archive")))
 STALE_DAYS = int(os.environ.get("STALE_DAYS", "7"))
 HISTORY_LIMIT = int(os.environ.get("HISTORY_LIMIT", "200"))

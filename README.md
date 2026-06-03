@@ -70,7 +70,7 @@ Docker-native scheduling.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MOONRAKER_URL` | `http://10.0.0.217` | Your printer's Moonraker URL |
+| `MOONRAKER_URL` | `http://your-printer-ip:7125` | Your printer's Moonraker URL |
 | `ARCHIVE_DIR` | `./archive` | Where to save archived gcode files |
 | `STALE_DAYS` | `7` | Days since last print before archive |
 | `HISTORY_LIMIT` | `200` | Max history jobs to fetch |
