@@ -1,0 +1,26 @@
+services:
+  cleanup:
+    image: ghcr.io/ailonagellert/moonraker-gcode-cleanup:latest
+    # Build locally instead of pulling:
+    # build: .
+    environment:
+      - MOONRAKER_URL=http://10.0.0.217
+      - STALE_DAYS=7
+      - ARCHIVE_DIR=/archive
+      - HISTORY_LIMIT=200
+    volumes:
+      - ./archive:/archive
+    # Remove --commit for dry-run mode
+    command: ["--commit"]
+    restart: "no"
+
+  # Optional: scheduled cleanup via ofelia job runner
+  # scheduler:
+  #   image: mcuadros/ofelia:latest
+  #   depends_on: [cleanup]
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock:ro
+  #   command: daemon --docker
+  #   labels:
+  #     ofelia.job-run.cleanup.schedule: "0 3 * * 0"
+  #     ofelia.job-run.cleanup.container: cleanup
